@@ -1,3 +1,218 @@
-/* You can add global styles to this file, and also import other style files */
+/*
+ * styles.css — Estilos globales de Coffee Lakes.
+ *
+ * Este archivo se carga en TODA la aplicación (no solo en un componente).
+ * Aquí definimos:
+ *   1. Variables CSS personalizadas (--color-*, --font-*)
+ *   2. Estilos de tipografía global
+ *   3. Utilidades reusables
+ *   4. Reset / normalize básico
+ *
+ * 📚 Las CSS Custom Properties (variables) son una de las características más
+ * poderosas del CSS moderno. Permiten definir un valor en un lugar y usarlo
+ * en cualquier parte, facilitando cambios de tema sin tocar múltiples archivos.
+ */
 
-@import 'tailwindcss';
+/* ─────────────────────────────────────────────
+   1. Variables de la paleta Coffee Lakes
+   ───────────────────────────────────────────── */
+@import '@angular/cdk/overlay-prebuilt.css';
+   :root {
+
+  /* Colores principales */
+  --color-primario: #4A6B82;       /* Azul lago niebla — botones, links activos */
+  --color-secundario: #8DA5B8;     /* Azul niebla claro — hover, bordes suaves */
+  --color-acento: #C9A875;         /* Crema dorada — detalles, badges, highlights */
+  --color-fondo: #F5F1EA;          /* Crema fondo — background de toda la app */
+  --color-superficie: #FFFFFF;     /* Blanco puro — cards, dialogs, inputs */
+  --color-texto-primario: #2C3E50; /* Azul pizarra oscuro — texto principal */
+  --color-texto-secundario: #6B7B8C; /* Gris azulado — subtítulos, placeholders */
+  --color-exito: #7BA482;          /* Verde musgo — mensajes de éxito */
+  --color-error: #B85450;          /* Terracota — errores (NO rojo brillante) */
+  --color-borde: #E5DDD0;          /* Borde crema suave — divisores, cards */
+
+  /* Sombras */
+  --sombra-card: 0 2px 8px rgba(74, 107, 130, 0.08);
+  --sombra-card-hover: 0 4px 16px rgba(74, 107, 130, 0.16);
+
+  /* Bordes redondeados */
+  --radio-card: 12px;
+  --radio-boton: 8px;
+
+  /* Transición estándar */
+  --transicion: 0.2s ease-in-out;
+
+  /* Tipografía */
+  --font-titulo: 'Playfair Display', 'Georgia', serif;
+  --font-cuerpo: 'Inter', 'Roboto', sans-serif;
+}
+
+/* ─────────────────────────────────────────────
+   2. Reset básico
+   ───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-cuerpo);
+  background-color: var(--color-fondo);
+  color: var(--color-texto-primario);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─────────────────────────────────────────────
+   3. Tipografía
+   ───────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: var(--font-titulo);
+  color: var(--color-texto-primario);
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+h4, h5, h6 {
+  font-family: var(--font-cuerpo);
+  color: var(--color-texto-primario);
+}
+
+a {
+  color: var(--color-primario);
+  text-decoration: none;
+  transition: color var(--transicion);
+}
+
+a:hover {
+  color: var(--color-secundario);
+}
+
+/* ─────────────────────────────────────────────
+   4. Layout principal de la app
+   ───────────────────────────────────────────── */
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 24px 16px;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────────
+   5. Clases utilitarias
+   ───────────────────────────────────────────── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+  width: 100%;
+}
+
+.text-center { text-align: center; }
+.text-muted { color: var(--color-texto-secundario); }
+
+/* ─────────────────────────────────────────────
+   6. Cards genéricas
+   ───────────────────────────────────────────── */
+.card {
+  background: var(--color-superficie);
+  border-radius: var(--radio-card);
+  box-shadow: var(--sombra-card);
+  border: 1px solid var(--color-borde);
+  transition: box-shadow var(--transicion);
+}
+
+.card:hover {
+  box-shadow: var(--sombra-card-hover);
+}
+
+/* ─────────────────────────────────────────────
+   7. Overrides de Angular Material
+   Ajustamos los componentes de Material para que
+   se vean con los colores de Coffee Lakes.
+   ───────────────────────────────────────────── */
+
+/* Botón primario con color del lago */
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-flat-button.mat-primary {
+  --mdc-filled-button-container-color: var(--color-primario);
+  --mdc-filled-button-label-text-color: #ffffff;
+}
+
+/* Botón de acento (stroked) */
+.mat-mdc-outlined-button.mat-primary {
+  --mdc-outlined-button-outline-color: var(--color-primario);
+  --mdc-outlined-button-label-text-color: var(--color-primario);
+}
+
+/* Ítem seleccionado en el menú de tueste del catálogo */
+.mat-mdc-menu-item.selected {
+  color: var(--color-primario);
+  font-weight: 600;
+}
+
+/* Chips de sabores */
+.mat-mdc-chip {
+  --mdc-chip-elevated-container-color: var(--color-fondo);
+  --mdc-chip-label-text-color: var(--color-primario);
+}
+
+/* Toolbar del navbar */
+.mat-toolbar.coffee-toolbar {
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+  color: var(--color-texto-primario);
+}
+
+/* Form fields */
+.mat-mdc-form-field {
+  width: 100%;
+}
+
+/* ─────────────────────────────────────────────
+   8. Responsive breakpoints
+   Mobile-first: estilos base para móvil,
+   luego se amplían para tablet y escritorio.
+   ───────────────────────────────────────────── */
+@media (min-width: 600px) {
+  .main-content {
+    padding: 32px 24px;
+  }
+}
+
+@media (min-width: 960px) {
+  .main-content {
+    padding: 40px 32px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .main-content {
+    padding: 48px 40px;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   9. Animaciones globales
+   ───────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out;
+}

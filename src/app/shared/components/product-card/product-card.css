@@ -1,0 +1,180 @@
+/* product-card.css — Estilos de la tarjeta de producto */
+
+:host {
+  display: block;
+}
+
+.product-card {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-card);
+  box-shadow: var(--sombra-card);
+  transition: box-shadow var(--transicion), transform var(--transicion);
+  overflow: hidden;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.product-card:hover {
+  box-shadow: var(--sombra-card-hover);
+  transform: translateY(-2px);
+}
+
+.product-card.unavailable {
+  opacity: 0.7;
+}
+
+/* Wrapper de imagen con aspect ratio fijo */
+.product-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--color-fondo);
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transicion);
+}
+
+.product-card:hover .product-image {
+  transform: scale(1.04);
+}
+
+/* Badge de nivel de tueste */
+.tueste-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  backdrop-filter: blur(4px);
+}
+
+.tueste-claro {
+  background: rgba(201, 168, 117, 0.9);
+  color: #3d2c1e;
+}
+
+.tueste-medio {
+  background: rgba(139, 105, 69, 0.9);
+  color: white;
+}
+
+.tueste-oscuro {
+  background: rgba(44, 30, 18, 0.9);
+  color: #f5f1ea;
+}
+
+/* Overlay de agotado */
+.overlay-agotado {
+  position: absolute;
+  inset: 0;
+  background: rgba(44, 62, 80, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Contenido de la card */
+.card-content {
+  padding: 16px !important;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.product-name {
+  font-family: var(--font-titulo);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-texto-primario);
+  margin: 0;
+  line-height: 1.3;
+}
+
+.product-origin {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-texto-secundario);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.origin-icon {
+  font-size: 1rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-secundario);
+}
+
+/* Chips de notas de sabor */
+.flavor-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.flavor-chip {
+  font-size: 0.72rem !important;
+  min-height: 22px !important;
+  background-color: var(--color-fondo) !important;
+  color: var(--color-primario) !important;
+  border: 1px solid var(--color-borde) !important;
+}
+
+/* Precio */
+.price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.weight-label {
+  font-size: 0.8rem;
+  color: var(--color-texto-secundario);
+}
+
+.stock-warning {
+  font-size: 0.75rem;
+  color: var(--color-error);
+  font-weight: 600;
+  margin-left: auto;
+}
+
+/* Acciones */
+.card-actions {
+  padding: 8px 16px 16px !important;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-detalle {
+  flex: 1;
+  background-color: var(--color-primario) !important;
+  color: white !important;
+  border-radius: var(--radio-boton);
+  font-size: 0.875rem;
+}

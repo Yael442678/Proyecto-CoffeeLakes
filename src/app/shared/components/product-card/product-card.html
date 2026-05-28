@@ -1,0 +1,74 @@
+<!--
+  product-card.html — Tarjeta de producto de café.
+  Muestra imagen, nombre, origen, tueste, precio y notas de sabor.
+-->
+<mat-card class="product-card" [class.unavailable]="!product.disponible">
+
+  <!-- Imagen del producto -->
+  <div class="product-image-wrapper">
+    <img
+      [src]="product.imagenUrl || 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=600&auto=format'"
+      [alt]="'Bolsa de café ' + product.nombre"
+      class="product-image"
+      loading="lazy"
+    />
+    <!-- Badge de tueste superpuesto en la imagen -->
+    <span class="tueste-badge" [class]="tuesteBadgeClass">
+      {{ tuesteIcon }} {{ product.tueste | titlecase }}
+    </span>
+    @if (!product.disponible) {
+      <div class="overlay-agotado">Agotado</div>
+    }
+  </div>
+
+  <mat-card-content class="card-content">
+
+    <!-- Nombre y origen -->
+    <h3 class="product-name">{{ product.nombre }}</h3>
+    <p class="product-origin">
+      <mat-icon class="origin-icon">place</mat-icon>
+      {{ product.origen }}
+    </p>
+
+    <!-- Notas de sabor como chips -->
+    @if (product.perfilSabor && product.perfilSabor.length) {
+      <div class="flavor-chips">
+        @for (sabor of product.perfilSabor.slice(0, 3); track sabor) {
+          <mat-chip class="flavor-chip">{{ sabor }}</mat-chip>
+        }
+      </div>
+    }
+
+    <!-- Precio y stock -->
+    <div class="price-row">
+      <span class="price">{{ product.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}</span>
+      <span class="weight-label">/ 250g</span>
+      @if (product.stock <= 5 && product.stock > 0) {
+        <span class="stock-warning">¡Solo {{ product.stock }} disponibles!</span>
+      }
+    </div>
+
+  </mat-card-content>
+
+  <mat-card-actions class="card-actions">
+
+    <!-- Botón principal: ver detalle -->
+    <a mat-flat-button color="primary" [routerLink]="['/producto', product.id]" class="btn-detalle">
+      Ver Detalle
+    </a>
+
+    <!-- Botones admin (solo se muestran si showAdminActions es true) -->
+    @if (showAdminActions) {
+      <a mat-icon-button [routerLink]="['/admin/editar', product.id]" aria-label="Editar producto"
+         matTooltip="Editar">
+        <mat-icon>edit</mat-icon>
+      </a>
+      <button mat-icon-button color="warn" (click)="emitDelete()" aria-label="Eliminar producto"
+              matTooltip="Eliminar">
+        <mat-icon>delete</mat-icon>
+      </button>
+    }
+
+  </mat-card-actions>
+
+</mat-card>

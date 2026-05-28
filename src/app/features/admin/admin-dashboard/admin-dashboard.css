@@ -1,0 +1,190 @@
+/* admin-dashboard.css */
+
+.dashboard-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+
+/* Header */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.header-text h1 {
+  font-family: var(--font-titulo);
+  font-size: 1.8rem;
+  margin: 0 0 4px;
+}
+
+.header-text p {
+  color: var(--color-texto-secundario);
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.btn-add {
+  background-color: var(--color-primario) !important;
+  color: white !important;
+  height: 44px;
+}
+
+/* Stats */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-card);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--sombra-card);
+}
+
+.stat-icon {
+  font-size: 2rem;
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-primario);
+}
+
+.stat-card.active .stat-icon { color: var(--color-exito); }
+.stat-card.value .stat-icon { color: var(--color-acento); }
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-texto-primario);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--color-texto-secundario);
+}
+
+/* Tabla */
+.table-wrapper {
+  background: var(--color-superficie);
+  border-radius: var(--radio-card);
+  border: 1px solid var(--color-borde);
+  box-shadow: var(--sombra-card);
+  overflow: auto;
+}
+
+.products-table {
+  width: 100%;
+}
+
+.table-img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.product-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.product-origin {
+  font-size: 0.8rem;
+  color: var(--color-texto-secundario);
+}
+
+/* Chips de tueste en tabla */
+.tueste-chip {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.chip-claro { background: rgba(201,168,117,0.2); color: #7a5c2e; }
+.chip-medio { background: rgba(139,105,69,0.2); color: #6b4c28; }
+.chip-oscuro { background: rgba(44,30,18,0.15); color: #2c1e12; }
+
+/* Stock */
+.low-stock { color: var(--color-acento); font-weight: 600; }
+.no-stock  { color: var(--color-error); font-weight: 700; }
+
+/* Estado de disponibilidad */
+.status-btn {
+  font-size: 0.8rem !important;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 16px !important;
+  padding: 2px 10px !important;
+  height: 28px !important;
+  line-height: 1 !important;
+}
+
+.status-btn.active {
+  background: rgba(123, 164, 130, 0.15) !important;
+  color: var(--color-exito) !important;
+}
+
+.status-btn.inactive {
+  background: rgba(184, 84, 80, 0.1) !important;
+  color: var(--color-error) !important;
+}
+
+.status-btn mat-icon {
+  font-size: 14px !important;
+  width: 14px !important;
+  height: 14px !important;
+}
+
+/* Acciones */
+.actions-cell {
+  display: flex;
+  gap: 4px;
+}
+
+/* Filas de la tabla */
+.product-row:hover {
+  background-color: rgba(74, 107, 130, 0.04);
+}
+
+/* Estado vacío */
+.empty-state {
+  text-align: center;
+  padding: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.empty-state mat-icon {
+  font-size: 3rem;
+  width: 3rem;
+  height: 3rem;
+  color: var(--color-borde);
+}
+
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .displayedColumns { /* handled with ngClass on columns */ }
+}

@@ -1,0 +1,62 @@
+<!--
+  catalog.html — Catálogo público de granos de café.
+-->
+<div class="catalog-page">
+  <!-- Hero section -->
+  <div class="catalog-hero">
+    <h1 class="catalog-title">Granos de Café Especial</h1>
+    <p class="catalog-subtitle">
+      Cada bolsa es un viaje: del café a tu taza, pasando por la niebla del lago al amanecer.
+    </p>
+  </div>
+
+  <!-- Barra de búsqueda -->
+  <div class="filters-bar">
+    <mat-form-field appearance="outline" class="search-field" floatLabel="always">
+      <mat-label>Buscar café</mat-label>
+      <input matInput [ngModel]="searchTerm()" (ngModelChange)="searchTerm.set($event)" placeholder="Nombre, origen, perfil de sabor...">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    @if (searchTerm()) {
+      <button mat-button (click)="clearFilters()" class="btn-clear">
+        <mat-icon>close</mat-icon>
+        Limpiar
+      </button>
+    }
+  </div>
+
+  <!-- Resultados -->
+  @if (isLoading()) {
+    <app-loading-spinner message="Cargando los mejores granos del mundo..." />
+  } @else if (filteredProducts().length === 0) {
+    <!-- Estado vacío -->
+    <div class="empty-state">
+      <mat-icon class="empty-icon">search_off</mat-icon>
+      @if (searchTerm()) {
+        <h3>Sin resultados</h3>
+        <p>No encontramos cafés que coincidan con tu búsqueda. Intenta con otros términos.</p>
+        <button mat-stroked-button (click)="clearFilters()">Ver todos los cafés</button>
+      } @else {
+        <h3>El catálogo está vacío</h3>
+        <p>Próximamente tendremos granos extraordinarios para ti.</p>
+      }
+    </div>
+  } @else {
+    <!-- Contador de resultados -->
+    <p class="results-count">
+      {{ filteredProducts().length }}
+      {{ filteredProducts().length === 1 ? 'café encontrado' : 'cafés encontrados' }}
+    </p>
+
+    <!-- Grid de productos -->
+    <div class="products-grid">
+      @for (product of filteredProducts(); track product.id) {
+        <!-- 📚 @for es el nuevo equivalente a *ngFor en Angular 17+.
+             `track product.id` le dice a Angular cómo identificar cada item
+             para reutilizar DOM de forma eficiente al actualizar la lista. -->
+        <app-product-card [product]="product" />
+      }
+    </div>
+  }
+</div>

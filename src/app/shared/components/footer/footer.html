@@ -1,0 +1,48 @@
+<!--
+  footer.html — Pie de página de Coffee Lakes.
+  Minimalista, con el espíritu del lago sereno por la mañana.
+-->
+<footer class="footer">
+  <div class="footer-content">
+
+    <!-- Columna: Brand -->
+    <div class="footer-brand">
+      <mat-icon class="footer-icon">local_cafe</mat-icon>
+      <h3>Coffee Lakes</h3>
+      <p class="footer-tagline">
+        Granos de café especial, cultivados en el corazón de la niebla matinal.
+        Cada sorbo, una historia diferente.
+      </p>
+    </div>
+
+    <!-- Columna: Navegación -->
+    <div class="footer-nav">
+      <h4>Explorar</h4>
+      <ul>
+        <li><a routerLink="/">Catálogo</a></li>
+        <li><a routerLink="/info/nosotros">Nuestra Historia</a></li>
+        <li><a routerLink="/info/contacto">Contacto</a></li>
+      </ul>
+    </div>
+
+    <!-- Columna: Cuenta -->
+    <div class="footer-nav">
+      <h4>Mi Cuenta</h4>
+      <ul>
+        <li><a routerLink="/login">Iniciar Sesión</a></li>
+        <li><a routerLink="/register">Crear Cuenta</a></li>
+        <li><a routerLink="/perfil">Mi Perfil</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- Línea inferior de copyright -->
+  <div class="footer-bottom">
+    <p>
+      &copy; {{ year }} Coffee Lakes. Proyecto escolar — UAA.
+      Hecho con <mat-icon class="heart-icon" aria-label="amor">favorite</mat-icon>
+      por Yael Adonai de Alba Alva.
+    </p>
+  </div>
+</footer>

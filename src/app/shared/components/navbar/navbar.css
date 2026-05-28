@@ -1,0 +1,125 @@
+/* navbar.css — Estilos de la barra de navegación */
+
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 100; /* El navbar siempre sobre el contenido al hacer scroll */
+}
+
+.coffee-toolbar {
+  background-color: var(--color-superficie) !important;
+  border-bottom: 1px solid var(--color-borde) !important;
+  color: var(--color-texto-primario) !important;
+  padding: 0 16px;
+  box-shadow: 0 1px 4px rgba(74, 107, 130, 0.08);
+}
+
+/* Logo y nombre de la marca */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--color-primario);
+  font-family: var(--font-titulo);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  padding: 4px 0;
+}
+
+.brand:hover {
+  color: var(--color-secundario);
+}
+
+.brand-icon {
+  color: var(--color-acento);
+  font-size: 1.5rem;
+}
+
+/* Espaciador flexible — empuja elementos a la derecha */
+.toolbar-spacer {
+  flex: 1 1 auto;
+}
+
+/* Links de navegación */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 8px;
+}
+
+.nav-links a {
+  color: var(--color-texto-primario) !important;
+  font-weight: 500;
+  border-radius: var(--radio-boton);
+  transition: background-color var(--transicion);
+}
+
+.nav-links a:hover {
+  background-color: rgba(74, 107, 130, 0.08) !important;
+}
+
+/* Clase activa cuando la ruta coincide */
+.nav-active {
+  color: var(--color-primario) !important;
+  background-color: rgba(74, 107, 130, 0.08) !important;
+}
+
+/* Botón de registro con color primario */
+.btn-register {
+  margin-left: 8px;
+  background-color: var(--color-primario) !important;
+  color: white !important;
+}
+
+/* Menú desplegable del usuario */
+.menu-user-info {
+  padding: 12px 16px;
+  pointer-events: none; /* No se puede clickear — es solo informativo */
+}
+
+.menu-user-name {
+  font-weight: 600;
+  color: var(--color-texto-primario);
+  margin: 0 0 2px 0;
+  font-size: 0.95rem;
+}
+
+.menu-user-email {
+  font-size: 0.8rem;
+  color: var(--color-texto-secundario);
+  margin: 0 0 6px 0;
+}
+
+.role-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background-color: var(--color-fondo);
+  color: var(--color-primario);
+  border: 1px solid var(--color-borde);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.role-badge.admin {
+  background-color: var(--color-acento);
+  color: white;
+  border-color: var(--color-acento);
+}
+
+/* Responsivo: en móvil ocultamos los links de texto y usamos menú */
+@media (max-width: 600px) {
+  .nav-links {
+    display: none; /* En móvil los links están en el menú de usuario */
+  }
+
+  .brand-name {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,108 @@
+<!--
+  login.html — Formulario de inicio de sesión.
+  Diseño centrado con card, formulario reactivo y botón de Google.
+-->
+<div class="login-page">
+  <div class="login-card fade-in">
+
+    <!-- Header de la card -->
+    <div class="card-header">
+      <mat-icon class="header-icon">local_cafe</mat-icon>
+      <h1>Bienvenido de vuelta</h1>
+      <p class="subtitle">Inicia sesión en tu cuenta de Coffee Lakes</p>
+    </div>
+
+    <!-- 📚 [formGroup]="loginForm" conecta este <form> con el FormGroup del componente.
+         Angular escucha todos los cambios en los inputs y actualiza el estado del grupo.
+         (ngSubmit) es el evento que se dispara cuando el usuario hace submit del form. -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form" novalidate>
+
+      <!-- Campo: Email -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Correo electrónico</mat-label>
+        <!-- 📚 formControlName="email" conecta este input con el control "email" del FormGroup. -->
+        <input matInput type="email" formControlName="email" placeholder="tu@correo.com" autocomplete="email">
+        <mat-icon matPrefix>email</mat-icon>
+
+        <!-- Mensajes de error — se muestran cuando el campo fue tocado Y tiene error -->
+        @if (email.touched && email.hasError('required')) {
+          <mat-error>El correo es requerido</mat-error>
+        }
+        @if (email.touched && email.hasError('email')) {
+          <mat-error>Ingresa un correo válido (ej: nombre&#64;dominio.com)</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Campo: Contraseña -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Contraseña</mat-label>
+        <input matInput
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Tu contraseña"
+          autocomplete="current-password">
+        <mat-icon matPrefix>lock</mat-icon>
+        <!-- Botón para mostrar/ocultar contraseña -->
+        <button mat-icon-button matSuffix type="button"
+          (click)="showPassword.set(!showPassword())"
+          [attr.aria-label]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'">
+          <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+
+        @if (password.touched && password.hasError('required')) {
+          <mat-error>La contraseña es requerida</mat-error>
+        }
+        @if (password.touched && password.hasError('minlength')) {
+          <mat-error>La contraseña debe tener al menos 8 caracteres</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Botón de envío -->
+      <button
+        mat-flat-button
+        color="primary"
+        type="submit"
+        class="btn-submit"
+        [disabled]="isLoading()">
+        @if (isLoading()) {
+          <ng-container>
+            <mat-spinner diameter="20" color="accent" />
+            Iniciando sesión...
+          </ng-container>
+        } @else {
+          <ng-container>
+            <mat-icon>login</mat-icon>
+            Iniciar Sesión
+          </ng-container>
+        }
+      </button>
+
+    </form>
+
+    <!-- Separador -->
+    <div class="divider">
+      <mat-divider />
+      <span class="divider-text">o</span>
+      <mat-divider />
+    </div>
+
+    <!-- Botón de Google -->
+    <button
+      mat-stroked-button
+      type="button"
+      class="btn-google"
+      (click)="loginWithGoogle()"
+      [disabled]="isLoading()">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+           alt="Google" class="google-icon" width="18" height="18">
+      Continuar con Google
+    </button>
+
+    <!-- Link a registro -->
+    <p class="switch-link">
+      ¿No tienes cuenta?
+      <a routerLink="/register">Regístrate aquí</a>
+    </p>
+
+  </div>
+</div>

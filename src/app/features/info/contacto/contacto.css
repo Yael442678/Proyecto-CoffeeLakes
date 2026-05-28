@@ -1,0 +1,84 @@
+/* contacto.css */
+.info-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+
+.info-hero {
+  text-align: center;
+  padding: 48px 0 40px;
+}
+
+.hero-icon {
+  font-size: 3rem;
+  width: 3rem;
+  height: 3rem;
+  color: var(--color-primario);
+  margin-bottom: 16px;
+}
+
+.info-hero h1 {
+  font-family: var(--font-titulo);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin: 0 0 12px;
+}
+
+.hero-subtitle {
+  color: var(--color-texto-secundario);
+  font-style: italic;
+  margin: 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.contact-card {
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-card);
+  box-shadow: var(--sombra-card);
+  padding: 24px;
+  text-align: center;
+  transition: box-shadow var(--transicion);
+}
+
+.contact-card:hover {
+  box-shadow: var(--sombra-card-hover);
+}
+
+.contact-card mat-icon {
+  font-size: 2rem;
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-acento);
+  margin-bottom: 12px;
+}
+
+.contact-card h3 {
+  font-size: 1rem;
+  color: var(--color-texto-primario);
+  margin: 0 0 6px;
+}
+
+.contact-card p {
+  color: var(--color-primario);
+  font-weight: 500;
+  margin: 0 0 4px;
+}
+
+.contact-card .hint {
+  font-size: 0.8rem;
+  color: var(--color-texto-secundario);
+  font-weight: 400;
+  font-style: italic;
+}
+
+.cta-section {
+  display: flex;
+  justify-content: center;
+  padding-top: 40px;
+}

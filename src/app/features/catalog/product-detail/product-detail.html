@@ -1,0 +1,110 @@
+<!--
+  product-detail.html — Detalle de un producto de café.
+-->
+<div class="detail-page">
+
+  @if (isLoading()) {
+    <app-loading-spinner message="Cargando producto..." />
+  } @else if (!product()) {
+    <!-- Producto no encontrado -->
+    <div class="not-found">
+      <mat-icon>search_off</mat-icon>
+      <h2>Producto no encontrado</h2>
+      <p>Este café ya no está disponible en nuestro catálogo.</p>
+      <a mat-flat-button color="primary" routerLink="/">Ver catálogo</a>
+    </div>
+  } @else {
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb" aria-label="Navegación de ruta">
+      <a routerLink="/">Catálogo</a>
+      <mat-icon class="breadcrumb-sep">chevron_right</mat-icon>
+      <span>{{ product()!.nombre }}</span>
+    </nav>
+
+    <div class="detail-grid">
+
+      <!-- Imagen -->
+      <div class="image-col">
+        <div class="image-wrapper">
+          <img
+            [src]="product()!.imagenUrl || 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=800&auto=format'"
+            [alt]="'Granos de café ' + product()!.nombre"
+            class="product-image"
+          />
+          <span class="tueste-badge" [class]="'tueste-' + product()!.tueste">
+            {{ tuesteIcon }} Tueste {{ product()!.tueste | titlecase }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="info-col">
+
+        <div class="origin-tag">
+          <mat-icon>place</mat-icon>
+          {{ product()!.origen }}
+        </div>
+
+        <h1 class="product-name">{{ product()!.nombre }}</h1>
+
+        <p class="product-description">{{ product()!.descripcion }}</p>
+
+        <mat-divider />
+
+        <!-- Notas de sabor -->
+        @if (product()!.perfilSabor && product()!.perfilSabor.length) {
+          <div class="flavor-section">
+            <h3>Notas de sabor</h3>
+            <div class="flavor-chips">
+              @for (sabor of product()!.perfilSabor; track sabor) {
+                <mat-chip>{{ sabor }}</mat-chip>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Precio y stock -->
+        <div class="price-section">
+          <div class="price-display">
+            <span class="price">{{ product()!.precio | currency:'MXN':'symbol-narrow':'1.0-0' }}</span>
+            <span class="price-unit">por bolsa de 250g</span>
+          </div>
+          @if (product()!.stock > 0) {
+            <p class="stock-info">
+              <mat-icon>inventory_2</mat-icon>
+              {{ product()!.stock }} unidades disponibles
+            </p>
+          } @else {
+            <p class="stock-agotado">
+              <mat-icon>remove_shopping_cart</mat-icon>
+              Temporalmente agotado
+            </p>
+          }
+        </div>
+
+        <mat-divider />
+
+        <!-- CTA -->
+        <div class="cta-section">
+          <button mat-flat-button color="primary" class="btn-back" (click)="goBack()">
+            <mat-icon>arrow_back</mat-icon>
+            Volver al catálogo
+          </button>
+        </div>
+
+        <!-- Info adicional -->
+        <div class="extra-info">
+          <div class="info-chip">
+            <mat-icon>eco</mat-icon>
+            <span>Café de especialidad, puntaje SCA 80+</span>
+          </div>
+          <div class="info-chip">
+            <mat-icon>local_shipping</mat-icon>
+            <span>Tostado fresco bajo pedido</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  }
+</div>

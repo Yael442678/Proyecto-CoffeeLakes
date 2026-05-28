@@ -1,0 +1,109 @@
+/* catalog.css */
+
+.catalog-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+
+/* Hero */
+.catalog-hero {
+  text-align: center;
+  padding: 48px 0 32px;
+}
+
+.catalog-title {
+  font-family: var(--font-titulo);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  color: var(--color-texto-primario);
+  margin: 0 0 12px;
+}
+
+.catalog-subtitle {
+  font-size: 1.05rem;
+  color: var(--color-texto-secundario);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Barra de filtros */
+.filters-bar {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.search-field {
+  flex: 1;
+  min-width: 240px;
+}
+
+.tueste-field {
+  width: 160px;
+  align-self: flex-start;
+}
+
+
+.btn-clear {
+  height: 56px;
+  align-self: flex-start;
+  color: var(--color-texto-secundario) !important;
+}
+
+/* Contador */
+.results-count {
+  color: var(--color-texto-secundario);
+  font-size: 0.875rem;
+  margin-bottom: 16px;
+}
+
+/* Grid de productos — responsive */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+@media (min-width: 960px) {
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1200px) {
+  .products-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Estado vacío */
+.empty-state {
+  text-align: center;
+  padding: 80px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  width: 3rem;
+  height: 3rem;
+  color: var(--color-borde);
+}
+
+.empty-state h3 {
+  font-family: var(--font-titulo);
+  color: var(--color-texto-primario);
+  margin: 0;
+}
+
+.empty-state p {
+  color: var(--color-texto-secundario);
+  margin: 0;
+  max-width: 360px;
+}

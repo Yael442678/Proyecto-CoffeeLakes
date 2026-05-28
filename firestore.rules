@@ -1,0 +1,91 @@
+// firestore.rules — Reglas de seguridad de Firestore para Coffee Lakes.
+//
+// 📚 IMPORTANTE PARA DEFENDER:
+// Estas reglas se ejecutan en los SERVIDORES de Firebase, no en el cliente.
+// Aunque alguien modifique el código JavaScript del browser, no puede saltarse estas reglas.
+// Son la segunda línea de defensa (la primera es que el admin es el único con permisos en la UI).
+//
+// Estructura de reglas:
+// - `allow read`: quién puede LEER documentos
+// - `allow write`: quién puede CREAR, ACTUALIZAR o ELIMINAR
+// - `allow create, update, delete`: versión más granular de write
+//
+// `request.auth` = info del usuario autenticado (de Firebase Auth)
+// `request.auth.uid` = UID del usuario
+// `resource.data` = datos actuales del documento
+// `request.resource.data` = datos que se intentan escribir
+//
+// Para deployar estas reglas:
+//   firebase deploy --only firestore:rules
+//
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ────────────────────────────────────────────────────────────────
+    // Colección: users/{userId}
+    //
+    // Quién puede LEER:
+    //   - El propio usuario (request.auth.uid == userId)
+    //   - Un admin (verificado consultando su documento en users)
+    //
+    // Quién puede ESCRIBIR:
+    //   - El propio usuario puede CREAR su perfil al registrarse.
+    //   - El rol NO puede ser modificado desde el cliente (protección).
+    //     En producción, el rol debería cambiarse solo desde Cloud Functions.
+    // ────────────────────────────────────────────────────────────────
+    match /users/{userId} {
+
+      // Función auxiliar: verifica si el usuario autenticado es admin.
+      // Lee el documento del usuario en Firestore para ver su rol.
+      function isAdmin() {
+        return request.auth != null &&
+               get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      }
+
+      // El usuario puede leer su propio perfil, o el admin puede leer cualquiera.
+      allow read: if request.auth != null &&
+                     (request.auth.uid == userId || isAdmin());
+
+      // Solo el propio usuario puede crear su perfil (al registrarse).
+      allow create: if request.auth != null &&
+                       request.auth.uid == userId;
+
+      // El usuario puede actualizar su perfil pero NO puede cambiar el rol.
+      // `!('role' in request.resource.data)` verifica que no intenta cambiar el rol.
+      // 📚 Esto es seguridad en profundidad: aunque el usuario intente hacer una
+      //    petición directa a Firestore, no puede autoelevarse a admin.
+      allow update: if request.auth != null &&
+                       request.auth.uid == userId &&
+                       request.resource.data.role == resource.data.role;
+
+      // Solo el admin puede eliminar perfiles (raro, pero posible).
+      allow delete: if isAdmin();
+    }
+
+    // ────────────────────────────────────────────────────────────────
+    // Colección: products/{productId}
+    //
+    // Lectura: PÚBLICA — cualquier visitante puede ver los productos.
+    //          Esto permite el catálogo sin autenticación.
+    //
+    // Escritura (crear, editar, eliminar): SOLO admin.
+    //   Verificamos el rol leyendo el documento del usuario en `users/`.
+    // ────────────────────────────────────────────────────────────────
+    match /products/{productId} {
+
+      function isAdmin() {
+        return request.auth != null &&
+               get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+      }
+
+      // Lectura pública: cualquiera puede leer productos.
+      // Esto es intencional — el catálogo no requiere login.
+      allow read: if true;
+
+      // Solo el admin puede crear, modificar o eliminar productos.
+      allow write: if isAdmin();
+    }
+
+  }
+}

@@ -1,0 +1,156 @@
+<!--
+  register.html — Formulario de registro con validaciones completas.
+  📚 Cada campo muestra mensajes de error ESPECÍFICOS según qué validación falla.
+-->
+<div class="register-page">
+  <div class="register-card fade-in">
+
+    <div class="card-header">
+      <mat-icon class="header-icon">local_cafe</mat-icon>
+      <h1>Crea tu cuenta</h1>
+      <p class="subtitle">Únete a la comunidad Coffee Lakes</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form" novalidate>
+
+      <!-- Campo: Nombre completo -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nombre completo</mat-label>
+        <input matInput formControlName="nombreCompleto" placeholder="Ej: María González López" autocomplete="name">
+        <mat-icon matPrefix>person</mat-icon>
+        @if (nombreCompleto.touched && nombreCompleto.hasError('required')) {
+          <mat-error>El nombre es requerido</mat-error>
+        }
+        @if (nombreCompleto.touched && nombreCompleto.hasError('minlength')) {
+          <mat-error>El nombre debe tener al menos 2 caracteres</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Campo: Email -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Correo electrónico</mat-label>
+        <input matInput type="email" formControlName="email" placeholder="tu@correo.com" autocomplete="email">
+        <mat-icon matPrefix>email</mat-icon>
+        @if (email.touched && email.hasError('required')) {
+          <mat-error>El correo es requerido</mat-error>
+        }
+        @if (email.touched && email.hasError('email')) {
+          <mat-error>Ingresa un correo válido</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Campo: Contraseña con validaciones detalladas -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Contraseña</mat-label>
+        <input matInput
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Crea una contraseña segura"
+          autocomplete="new-password">
+        <mat-icon matPrefix>lock</mat-icon>
+        <button mat-icon-button matSuffix type="button" (click)="showPassword.set(!showPassword())">
+          <mat-icon>{{ showPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+
+        <!-- 📚 Mensajes ESPECÍFICOS — uno por cada validador que falla.
+             El @if verifica si el campo fue tocado (touched) Y tiene ese error específico. -->
+        @if (password.touched && password.hasError('required')) {
+          <mat-error>La contraseña es requerida</mat-error>
+        }
+        @if (password.touched && password.hasError('minlength')) {
+          <mat-error>Mínimo 8 caracteres (tienes {{ password.value?.length ?? 0 }})</mat-error>
+        }
+        @if (password.touched && password.hasError('maxlength')) {
+          <mat-error>Máximo 20 caracteres</mat-error>
+        }
+        @if (password.touched && password.hasError('pattern')) {
+          <mat-error>Solo letras, números y guion bajo ( _ ) están permitidos</mat-error>
+        }
+        @if (password.touched && password.hasError('noUppercase')) {
+          <mat-error>Debe tener al menos una letra MAYÚSCULA</mat-error>
+        }
+        @if (password.touched && password.hasError('noDigit')) {
+          <mat-error>Debe tener al menos un número (0–9)</mat-error>
+        }
+
+        <!-- Hint: guía visual de los requisitos -->
+        @if (!password.touched || password.valid) {
+          <mat-hint>8-20 caracteres, una mayúscula, un número, sin símbolos especiales</mat-hint>
+        }
+      </mat-form-field>
+
+      <!-- Indicador visual de fortaleza de contraseña -->
+      @if (password.value && password.touched) {
+        <div class="password-strength">
+          <div class="strength-bar"
+            [class.weak]="password.invalid"
+            [class.strong]="password.valid">
+          </div>
+          <span class="strength-label">
+            {{ password.valid ? '✅ Contraseña válida' : '⚠️ Contraseña incompleta' }}
+          </span>
+        </div>
+      }
+
+      <!-- Campo: Confirmar contraseña -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Confirmar contraseña</mat-label>
+        <input matInput
+          [type]="showConfirm() ? 'text' : 'password'"
+          formControlName="confirmPassword"
+          placeholder="Repite la contraseña"
+          autocomplete="new-password">
+        <mat-icon matPrefix>lock_clock</mat-icon>
+        <button mat-icon-button matSuffix type="button" (click)="showConfirm.set(!showConfirm())">
+          <mat-icon>{{ showConfirm() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+
+        @if (confirmPassword.touched && confirmPassword.hasError('required')) {
+          <mat-error>Debes confirmar la contraseña</mat-error>
+        }
+        <!-- 📚 Este error viene del FormGroup, no del FormControl.
+             Por eso lo leemos en registerForm.hasError, no en confirmPassword.hasError. -->
+        @if (confirmPassword.touched && registerForm.hasError('passwordMismatch')) {
+          <mat-error>Las contraseñas no coinciden</mat-error>
+        }
+      </mat-form-field>
+
+      <button
+        mat-flat-button
+        color="primary"
+        type="submit"
+        class="btn-submit"
+        [disabled]="isLoading()">
+        @if (isLoading()) {
+          <ng-container>
+            <mat-spinner diameter="20" />
+            Creando cuenta...
+          </ng-container>
+        } @else {
+          <ng-container>
+            <mat-icon>person_add</mat-icon>
+            Crear Cuenta
+          </ng-container>
+        }
+      </button>
+
+    </form>
+
+    <div class="divider">
+      <mat-divider />
+      <span class="divider-text">o</span>
+      <mat-divider />
+    </div>
+
+    <button mat-stroked-button type="button" class="btn-google" (click)="loginWithGoogle()" [disabled]="isLoading()">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" width="18" height="18">
+      Registrarse con Google
+    </button>
+
+    <p class="switch-link">
+      ¿Ya tienes cuenta?
+      <a routerLink="/login">Inicia sesión aquí</a>
+    </p>
+
+  </div>
+</div>

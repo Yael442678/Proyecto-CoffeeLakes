@@ -1,0 +1,54 @@
+<!-- perfil.html — Perfil del usuario -->
+<div class="perfil-page fade-in">
+  <div class="perfil-card">
+
+    <!-- Avatar y nombre -->
+    <div class="avatar-section">
+      <div class="avatar">
+        <mat-icon class="avatar-icon">account_circle</mat-icon>
+      </div>
+      <h1>{{ auth.currentUser()?.nombreCompleto }}</h1>
+      <span class="role-badge" [class.admin]="auth.isAdmin()">
+        {{ auth.isAdmin() ? '👑 Administrador' : '☕ Usuario Coffee Lakes' }}
+      </span>
+    </div>
+
+    <mat-divider />
+
+    <!-- Detalles del perfil -->
+    <div class="info-section">
+      <div class="info-row">
+        <mat-icon>email</mat-icon>
+        <div>
+          <span class="info-label">Correo electrónico</span>
+          <span class="info-value">{{ auth.currentUser()?.email }}</span>
+        </div>
+      </div>
+
+      <div class="info-row">
+        <mat-icon>manage_accounts</mat-icon>
+        <div>
+          <span class="info-label">Rol en el sistema</span>
+          <span class="info-value">{{ auth.isAdmin() ? 'Administrador' : 'Usuario' }}</span>
+        </div>
+      </div>
+    </div>
+
+    <mat-divider />
+
+    <!-- Acciones -->
+    <div class="actions-section">
+      @if (auth.isAdmin()) {
+        <a mat-flat-button color="primary" routerLink="/admin">
+          <mat-icon>dashboard</mat-icon>
+          Ir al Panel Admin
+        </a>
+      }
+      <a mat-stroked-button routerLink="/">
+        <mat-icon>local_cafe</mat-icon>
+        Ver Catálogo
+      </a>
+    </div>
+
+  </div>
+</div>

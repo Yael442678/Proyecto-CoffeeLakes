@@ -1,0 +1,99 @@
+/* nosotros.css */
+.info-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 32px 16px 64px;
+}
+
+.info-hero {
+  text-align: center;
+  padding: 48px 0 40px;
+}
+
+.hero-icon {
+  font-size: 3rem;
+  width: 3rem;
+  height: 3rem;
+  color: var(--color-primario);
+  margin-bottom: 16px;
+}
+
+.info-hero h1 {
+  font-family: var(--font-titulo);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  margin: 0 0 12px;
+}
+
+.hero-subtitle {
+  color: var(--color-texto-secundario);
+  font-size: 1.05rem;
+  font-style: italic;
+  margin: 0;
+}
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.story-section h2 {
+  font-family: var(--font-titulo);
+  font-size: 1.4rem;
+  color: var(--color-primario);
+  margin: 0 0 16px;
+}
+
+.story-section p {
+  color: var(--color-texto-secundario);
+  line-height: 1.8;
+  margin: 0 0 12px;
+}
+
+.divider-line {
+  height: 1px;
+  background: var(--color-borde);
+}
+
+/* Grid del proceso */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.process-step {
+  text-align: center;
+  padding: 20px;
+  background: var(--color-fondo);
+  border-radius: var(--radio-card);
+  border: 1px solid var(--color-borde);
+}
+
+.process-step mat-icon {
+  font-size: 2rem;
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-acento);
+  margin-bottom: 8px;
+}
+
+.process-step h3 {
+  font-size: 1rem;
+  margin: 0 0 6px;
+}
+
+.process-step p {
+  font-size: 0.875rem;
+  color: var(--color-texto-secundario);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.cta-section {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  padding-top: 32px;
+}

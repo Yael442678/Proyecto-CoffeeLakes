@@ -1,0 +1,95 @@
+<!--
+  navbar.html — Barra de navegación de Coffee Lakes.
+
+  Estructura:
+  [Logo + nombre] ---- [links de navegación] ---- [usuario/login]
+
+  📚 @if es la nueva sintaxis de control de flujo de Angular 17+.
+     Es equivalente al viejo *ngIf pero más legible y con mejor rendimiento.
+     @if (condición) { bloque } @else { bloque alternativo }
+-->
+<mat-toolbar class="coffee-toolbar">
+
+  <!-- Logo + nombre de la tienda -->
+  <a routerLink="/" class="brand" aria-label="Coffee Lakes - Inicio">
+    <mat-icon class="brand-icon">local_cafe</mat-icon>
+    <span class="brand-name">Coffee Lakes</span>
+  </a>
+
+  <!-- Espaciador flexible: empuja el resto de elementos a la derecha -->
+  <span class="toolbar-spacer"></span>
+
+  <!-- Links de navegación — siempre visibles en desktop -->
+  <nav class="nav-links" aria-label="Navegación principal">
+
+    <!-- Catálogo: visible para todos -->
+    <a mat-button routerLink="/" routerLinkActive="nav-active" [routerLinkActiveOptions]="{ exact: true }">
+      Catálogo
+    </a>
+
+    <!-- Links para usuarios autenticados que NO son admin -->
+    @if (auth.currentUser() && !auth.isAdmin()) {
+      <a mat-button routerLink="/info/nosotros" routerLinkActive="nav-active">
+        Nosotros
+      </a>
+      <a mat-button routerLink="/info/contacto" routerLinkActive="nav-active">
+        Contacto
+      </a>
+    }
+
+    <!-- Dashboard de admin -->
+    @if (auth.isAdmin()) {
+      <a mat-button routerLink="/admin" routerLinkActive="nav-active">
+        <mat-icon>admin_panel_settings</mat-icon>
+        Admin
+      </a>
+    }
+
+  </nav>
+
+  <!-- ── Área de usuario ────────────────────────────────────────── -->
+
+  @if (auth.currentUser()) {
+    <!-- Usuario autenticado: avatar + menú desplegable -->
+    <button mat-icon-button [matMenuTriggerFor]="userMenu" aria-label="Menú de usuario">
+      <mat-icon>account_circle</mat-icon>
+    </button>
+
+    <!-- 📚 matMenuTriggerFor conecta el botón con el mat-menu de abajo.
+         Al hacer click, Angular Material abre el menú automáticamente. -->
+    <mat-menu #userMenu="matMenu" xPosition="before">
+      <!-- Info del usuario (no es botón, solo texto) -->
+      <div class="menu-user-info">
+        <p class="menu-user-name">{{ auth.currentUser()?.nombreCompleto }}</p>
+        <p class="menu-user-email">{{ auth.currentUser()?.email }}</p>
+        <span class="role-badge" [class.admin]="auth.isAdmin()">
+          {{ auth.isAdmin() ? '👑 Admin' : 'Usuario' }}
+        </span>
+      </div>
+      <mat-divider />
+      <a mat-menu-item routerLink="/perfil">
+        <mat-icon>person</mat-icon>
+        Mi Perfil
+      </a>
+      @if (auth.isAdmin()) {
+        <a mat-menu-item routerLink="/admin">
+          <mat-icon>dashboard</mat-icon>
+          Panel Admin
+        </a>
+      }
+      <mat-divider />
+      <button mat-menu-item (click)="logout()">
+        <mat-icon>logout</mat-icon>
+        Cerrar Sesión
+      </button>
+    </mat-menu>
+
+  } @else {
+    <!-- Usuario no autenticado: botones de login/registro -->
+    <a mat-button routerLink="/login">Iniciar Sesión</a>
+    <a mat-raised-button color="primary" routerLink="/register" class="btn-register">
+      Registrarse
+    </a>
+  }
+
+</mat-toolbar>

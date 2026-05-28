@@ -1,0 +1,42 @@
+// storage.rules — Reglas de seguridad para Firebase Storage.
+//
+// 📚 IMPORTANTE PARA DEFENDER:
+// Firebase Storage también tiene su propio sistema de reglas.
+// Son independientes de Firestore; hay que configurarlas por separado.
+//
+// `request.auth` = info del usuario autenticado
+// `resource.size` = tamaño del archivo en bytes
+// `resource.contentType` = tipo MIME del archivo
+//
+// Para deployar:
+//   firebase deploy --only storage
+//
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // ────────────────────────────────────────────────────────────────
+    // Imágenes de productos: products/{productId}/{filename}
+    //
+    // LECTURA: pública — las imágenes del catálogo deben ser accesibles
+    //          para cualquier visitante sin autenticación.
+    //
+    // ESCRITURA: solo usuarios autenticados (idealmente solo admins,
+    //            pero verificar el rol en Storage requiere llamar a Firestore,
+    //            lo cual es costoso. En proyectos reales se usa Cloud Functions.)
+    //            Por simplicidad, permitimos escritura a cualquier usuario autenticado
+    //            y confiamos en que la UI solo permite esto al admin.
+    // ────────────────────────────────────────────────────────────────
+    match /products/{allPaths=**} {
+      // Lectura pública para que las imágenes se muestren en el catálogo.
+      allow read: if true;
+
+      // Escritura solo si está autenticado.
+      // Validamos que sea una imagen (content type) y que pese menos de 5MB.
+      allow write: if request.auth != null &&
+                      request.resource.size < 5 * 1024 * 1024 && // 5MB máximo
+                      request.resource.contentType.matches('image/.*');
+    }
+
+  }
+}

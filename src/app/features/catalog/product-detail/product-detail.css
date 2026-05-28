@@ -1,0 +1,201 @@
+/* product-detail.css */
+
+.detail-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  color: var(--color-texto-secundario);
+  margin-bottom: 24px;
+}
+
+.breadcrumb a {
+  color: var(--color-primario);
+}
+
+.breadcrumb-sep {
+  font-size: 1rem;
+  width: 1rem;
+  height: 1rem;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* Imagen */
+.image-wrapper {
+  position: relative;
+  border-radius: var(--radio-card);
+  overflow: hidden;
+  box-shadow: var(--sombra-card-hover);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+}
+
+.tueste-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.tueste-claro { background: rgba(201,168,117,0.9); color: #3d2c1e; }
+.tueste-medio { background: rgba(139,105,69,0.9); color: white; }
+.tueste-oscuro { background: rgba(44,30,18,0.9); color: #f5f1ea; }
+
+/* Info col */
+.origin-tag {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-secundario);
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.origin-tag mat-icon {
+  font-size: 1rem;
+  width: 1rem;
+  height: 1rem;
+}
+
+.product-name {
+  font-family: var(--font-titulo);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  color: var(--color-texto-primario);
+  margin: 0 0 16px;
+  line-height: 1.2;
+}
+
+.product-description {
+  color: var(--color-texto-secundario);
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+
+/* Notas de sabor */
+.flavor-section {
+  padding: 20px 0;
+}
+
+.flavor-section h3 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-texto-secundario);
+  margin: 0 0 10px;
+  font-family: var(--font-cuerpo);
+}
+
+.flavor-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Precio */
+.price-section {
+  padding: 20px 0;
+}
+
+.price-display {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.price-unit {
+  color: var(--color-texto-secundario);
+  font-size: 0.9rem;
+}
+
+.stock-info, .stock-agotado {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.stock-info { color: var(--color-exito); }
+.stock-agotado { color: var(--color-error); }
+
+/* CTA */
+.cta-section {
+  padding: 20px 0;
+  display: flex;
+  gap: 12px;
+}
+
+.btn-back {
+  background-color: var(--color-primario) !important;
+  color: white !important;
+}
+
+/* Extra info */
+.extra-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.info-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--color-texto-secundario);
+}
+
+.info-chip mat-icon {
+  font-size: 1rem;
+  width: 1rem;
+  height: 1rem;
+  color: var(--color-acento);
+}
+
+/* Not found */
+.not-found {
+  text-align: center;
+  padding: 80px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}

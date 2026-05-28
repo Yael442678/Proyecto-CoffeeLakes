@@ -1,0 +1,50 @@
+// material-theme.scss — Tema de Angular Material para Coffee Lakes.
+//
+// Angular Material 21 usa Material Design 3 (M3). En M3, el sistema de colores
+// se basa en paletas tonales generadas desde un color "semilla". El mixin mat.theme()
+// genera automáticamente las variables CSS (--mat-sys-*) que usan todos los componentes.
+//
+// 📚 IMPORTANTE PARA DEFENDER:
+// - @use importa el módulo de Material como "mat" para usarlo con mat.XXX
+// - mat.theme() genera TODAS las CSS variables de M3 de una sola vez.
+// - La paleta primaria (primary) afecta botones, checkboxes, sliders, etc.
+// - La paleta terciaria (tertiary) es el color de acento secundario.
+// - Usamos mat.$azure-palette porque se aproxima al azul lago de Coffee Lakes.
+@use '@angular/material' as mat;
+
+@include mat.core();
+// Aplicamos el tema en el elemento raíz <html> para que afecte toda la página.
+html {
+  height: 100%;
+
+  // 📚 mat.theme() es el corazón del sistema de temas M3.
+  // Acepta un mapa con: color, typography, density.
+  @include mat.theme(
+    (
+      color: (
+        // Azure (azul cielo) como color primario — se acerca al azul lago (#4A6B82)
+        primary: mat.$azure-palette,
+        // Orange como terciario — se acerca al acento crema dorada (#C9A875)
+        tertiary: mat.$orange-palette,
+      ),
+      // Inter es la tipografía sans-serif del proyecto para componentes Material.
+      // Para títulos usamos Playfair Display en nuestro CSS personalizado.
+      typography: Inter,
+      // density: 0 es el tamaño estándar de los componentes (sin comprimir).
+      density: 0,
+    )
+  );
+}
+
+body {
+  // light = solo tema claro. Se puede cambiar a "light dark" para seguir preferencia del sistema.
+  color-scheme: light;
+
+  // Usamos las variables del sistema de Material para que el fondo y el texto
+  // sean consistentes con el tema seleccionado.
+  background-color: var(--color-fondo);
+  color: var(--color-texto-primario);
+  font-family: 'Inter', 'Roboto', sans-serif;
+  margin: 0;
+  height: 100%;
+}

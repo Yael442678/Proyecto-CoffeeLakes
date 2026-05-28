@@ -1,59 +1,158 @@
-# CoffeeLakes
+# ☕ Coffee Lakes — Tienda Online de Granos de Café Especial
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
+Proyecto final de la materia **Programación Web** — Universidad Autónoma de Aguascalientes (UAA).  
+Sistema CRUD con Firebase y Angular 21.
 
-## Development server
+**Alumno:** Yael Adonai de Alba Alva  
+**Profesora:** Dra. Georgina Salazar Partida  
+**Semestre:** 6° · Grupo B
 
-To start a local development server, run:
+---
+
+## 🚀 Cómo Correr el Proyecto Localmente
+
+### Prerequisitos
+- Node.js 18+  
+- npm 9+
+
+### Instalación
 
 ```bash
+# 1. Instalar dependencias (con --legacy-peer-deps por compatibilidad de Angular Material 21)
+npm install --legacy-peer-deps
+
+# 2. Iniciar el servidor de desarrollo
 ng serve
+
+# 3. Abrir en el browser
+# http://localhost:4200
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### Build de producción
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## 🌱 Cómo Correr el Script de Seed (datos iniciales)
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+El script inserta 6 productos de café ejemplo en Firestore.
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+> **Importante:** Antes de correr el seed, asegúrate de que las reglas de Firestore permitan escritura (o usa el Emulator). Cambia temporalmente `allow write: if true;` en `firestore.rules`, seedea y restaura las reglas.
 
 ```bash
-ng e2e
+# Correr el seed (no requiere instalar tsx globalmente)
+npx tsx scripts/seed-products.ts
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Verifica los datos en [Firebase Console → Firestore](https://console.firebase.google.com/project/coffee-lakes/firestore).
 
-## Additional Resources
+---
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 🗂️ Estructura del Proyecto
+
+```
+coffee-lakes/
+├── src/
+│   ├── app/
+│   │   ├── core/
+│   │   │   ├── guards/          # Protección de rutas (auth, admin, guest)
+│   │   │   ├── models/          # Interfaces TypeScript (User, Product)
+│   │   │   └── services/        # Lógica de negocio (auth, product, storage, notification)
+│   │   ├── features/
+│   │   │   ├── auth/            # Login y Registro
+│   │   │   ├── catalog/         # Catálogo público y detalle de producto
+│   │   │   ├── admin/           # Dashboard y formulario CRUD (solo admin)
+│   │   │   ├── info/            # Páginas informativas (Nosotros, Contacto)
+│   │   │   ├── perfil/          # Perfil del usuario autenticado
+│   │   │   └── not-found/       # Página 404 personalizada
+│   │   └── shared/
+│   │       └── components/      # Navbar, Footer, ProductCard, ConfirmDialog, LoadingSpinner
+│   ├── environment/
+│   │   ├── environment.ts       # Config Firebase (desarrollo)
+│   │   └── environment.prod.ts  # Config Firebase (producción)
+│   ├── material-theme.scss      # Tema de Angular Material 21 (M3)
+│   └── styles.css               # Variables CSS de la paleta Coffee Lakes
+├── scripts/
+│   └── seed-products.ts         # Script para poblar Firestore con datos de prueba
+├── firestore.rules              # Reglas de seguridad de Firestore
+├── storage.rules                # Reglas de seguridad de Firebase Storage
+└── docs/                        # Documentación del proyecto
+```
+
+---
+
+## 🔧 Stack Tecnológico
+
+| Tecnología | Versión | Propósito |
+|-----------|---------|-----------|
+| Angular | 21.2 | Framework frontend (SPA) |
+| Angular Material | 21.2 | Componentes UI (M3) |
+| AngularFire | 20.0 | Integración Firebase ↔ Angular |
+| Firebase Auth | 11.x | Autenticación (email/password + Google) |
+| Firestore | 11.x | Base de datos NoSQL (colecciones + documentos) |
+| Firebase Storage | 11.x | Almacenamiento de imágenes |
+| TypeScript | 5.9 | Tipado estático |
+
+### Conceptos Angular Implementados
+- **Standalone components** (sin NgModule)
+- **Signals** y `computed()` para estado reactivo
+- **Reactive Forms** con validadores built-in y custom
+- **Guards** (`CanActivateFn`) para protección de rutas
+- **Lazy loading** con `loadComponent`
+- **`toSignal()`** para conectar Observables con la UI
+- **Angular Material M3** tematizado con paleta personalizada
+
+---
+
+## 🔐 Reglas de Seguridad Firebase
+
+Los archivos `firestore.rules` y `storage.rules` están en la raíz del proyecto.
+
+Para deployar las reglas a Firebase:
+
+```bash
+# Primero instalar Firebase CLI globalmente si no lo tienes
+npm install -g firebase-tools
+
+# Login en Firebase
+firebase login
+
+# Inicializar (solo la primera vez)
+firebase init
+
+# Deployar solo las reglas
+firebase deploy --only firestore:rules
+firebase deploy --only storage
+```
+
+---
+
+## 👑 Usuario Administrador
+
+El admin es: `yaeldaa17@gmail.com`
+
+Al registrarse o hacer login por primera vez, el sistema asigna automáticamente `role: 'admin'` a este correo. Cualquier otro correo recibe `role: 'user'`.
+
+---
+
+## 🎨 Paleta de Colores
+
+| Variable CSS | Color | Uso |
+|---|---|---|
+| `--color-primario` | `#4A6B82` | Azul lago — botones, links |
+| `--color-acento` | `#C9A875` | Crema dorada — detalles |
+| `--color-fondo` | `#F5F1EA` | Crema — background |
+| `--color-texto-primario` | `#2C3E50` | Azul pizarra — texto |
+
+---
+
+## 📋 Créditos
+
+- **Alumno:** Yael Adonai de Alba Alva
+- **Universidad:** Universidad Autónoma de Aguascalientes (UAA)
+- **Departamento:** Ingeniería en Sistemas Computacionales
+- **Materia:** Programación Web
+- **Año:** 2025–2026
